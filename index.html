@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fruit Slot Machine</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<!-- Viewport scales the 1920x1080 stage to fit any browser window -->
+<div class="viewport">
+    <div id="stage" class="stage" aria-label="Slot machine">
+
+        <!-- TOP DISPLAY -->
+        <header class="topbar frame">
+            <div class="top-left">
+                <div class="label">CREDITS</div>
+                <div class="credits-box">
+                    <span id="credits" class="digits">000</span>
+                </div>
+            </div>
+
+            <div class="top-center">
+                <button id="btnInfo" class="btn btn-info" type="button" aria-haspopup="dialog" aria-controls="paytableModal">
+                    INFO / PAYOUTS
+                </button>
+                <div id="status" class="status-pill">READY</div>
+            </div>
+
+            <div class="top-right">
+                <div class="label">BET</div>
+                <div class="bet-box">
+                    <span id="bet" class="digits small">1</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN MACHINE -->
+        <main class="machine">
+
+            <!-- Left: Insert coin -->
+            <button id="btnCoin" class="bigbtn bigbtn-left frame" type="button">
+                INSERT<br />COIN
+            </button>
+
+            <!-- Reels -->
+            <section class="reels frame" aria-label="Reels">
+
+                <div class="reel">
+                    <div class="reel-strip" id="reel0"></div>
+                    <div class="payline"></div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="reel">
+                    <div class="reel-strip" id="reel1"></div>
+                    <div class="payline"></div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="reel">
+                    <div class="reel-strip" id="reel2"></div>
+                    <div class="payline"></div>
+                </div>
+
+                <!-- Hold buttons -->
+                <div class="holdbar" aria-label="Hold buttons">
+                    <button class="holdbtn frame" id="hold0" type="button">HOLD</button>
+                    <button class="holdbtn frame" id="hold1" type="button">HOLD</button>
+                    <button class="holdbtn frame" id="hold2" type="button">HOLD</button>
+                </div>
+
+            </section>
+
+            <!-- Right: Payout -->
+            <button id="btnPayout" class="bigbtn bigbtn-right frame" type="button">
+                PAYOUT
+            </button>
+
+        </main>
+
+        <!-- BOTTOM CONTROLS -->
+        <footer class="bottombar">
+
+            <div class="bet-controls frame" aria-label="Bet controls">
+                <div class="bet-title">BET</div>
+                <div class="bet-row">
+                    <button id="btnBetDown" class="btn btn-bet" type="button">BET −</button>
+                    <button id="btnMaxBet" class="btn btn-max" type="button">MAX BET</button>
+                    <button id="btnBetUp" class="btn btn-bet" type="button">BET +</button>
+                </div>
+                <div class="bet-hint">Tip: Use + / − keys too</div>
+            </div>
+
+            <button id="btnSpin" class="spinbtn frame" type="button">
+                SPIN
+            </button>
+
+            <div id="message" class="message frame" aria-live="polite"></div>
+        </footer>
+
+    </div>
+</div>
+
+<!-- PAYTABLE MODAL -->
+<div id="paytableModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card frame">
+        <div class="modal-header">
+            <div class="modal-title">Payouts (3 of a kind)</div>
+            <button id="btnCloseInfo" class="btn btn-close" type="button" aria-label="Close paytable">✕</button>
+        </div>
+
+        <div class="modal-body">
+            <div class="paytable-grid" id="paytableGrid"></div>
+
+            <div class="modal-notes">
+                <div><b>Rules</b></div>
+                <ul>
+                    <li>1 COIN = 10 CREDITS</li>
+                    <li>Only the <b>middle row</b> counts.</li>
+                    <li>Higher payout symbols are <b>rarer</b>.</li>
+                    <li>No symbol repeats directly after itself on a reel strip.</li>
+                    <li><b>Hold</b> works for 1 round.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-info" id="btnCloseInfo2" type="button">Close</button>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
